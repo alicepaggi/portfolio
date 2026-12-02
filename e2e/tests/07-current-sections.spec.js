@@ -72,11 +72,15 @@ test.describe('Current homepage sections', () => {
     await expect(section).toContainText('Evolution');
   });
 
-  test('experience timeline contains six roles and visible QA focus chips', async ({ page }) => {
+  test('experience timeline includes Avaloq and closes Logol in November 2026', async ({ page }) => {
     const section = page.locator('#experience');
-    await expect(section.locator('.timeline-item')).toHaveCount(6);
+    await expect(section.locator('.timeline-item')).toHaveCount(7);
     await expect(section.locator('.timeline-role span')).toHaveCount(6);
-    await expect(section.locator('.timeline-item').first()).toContainText('Logol AG');
+    await expect(section.locator('.timeline-item').first()).toContainText('Avaloq');
+    await expect(section.locator('.timeline-item').first()).toContainText('AMS Test Manager');
+    await expect(section.locator('.timeline-item').first()).toContainText('Bioggio, Switzerland');
+    await expect(section.locator('.timeline-item').nth(1)).toContainText('UNTIL NOV 2026');
+    await expect(section.locator('.timeline-item').nth(1)).toContainText('Logol AG');
   });
 
   test('selected work contains three case study cards with valid destinations', async ({ page }) => {

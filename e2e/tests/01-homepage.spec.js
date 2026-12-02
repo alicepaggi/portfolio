@@ -5,12 +5,14 @@ test.describe('Homepage smoke test', () => {
     await page.goto('/');
   });
 
-  test('loads with the correct title', async ({ page }) => {
-    await expect(page).toHaveTitle(/Alice Paggi/);
+  test('loads with the current title and SEO description', async ({ page }) => {
+    await expect(page).toHaveTitle('Alice Paggi | AMS Test Manager · QA Specialist');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /AMS Test Manager at Avaloq in Bioggio, Switzerland/);
   });
 
   test('hero shows the name and headline', async ({ page }) => {
     await expect(page.locator('.hero h1 span').first()).toHaveText('Alice Paggi');
+    await expect(page.locator('.hero .eyebrow')).toHaveText('AMS TEST MANAGER · QA SPECIALIST');
     await expect(page.locator('.hero-statement')).toBeVisible();
     await expect(page.locator('.hero-text')).toContainText('quality assurance');
   });

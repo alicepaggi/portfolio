@@ -1,6 +1,6 @@
 # Alice Paggi — Portfolio
 
-Personal portfolio website for Alice Paggi, QA Specialist / Test Engineer.
+Personal portfolio website for Alice Paggi, AMS Test Manager / QA Specialist.
 
 ## V1.2
 
@@ -8,12 +8,12 @@ Personal portfolio website for Alice Paggi, QA Specialist / Test Engineer.
 - CSS3
 - Vanilla JavaScript
 - Git / GitHub
-- Playwright planned / currently being introduced at Logol
+- Playwright E2E automation for the portfolio QA Lab
 
 ### Positioning
 **Quality is more than finding bugs.**
 
-The portfolio now emphasizes QA ownership across Generali, AKQA and Logol, with Logol presented as the current full QA ownership role.
+The portfolio presents Alice's current AMS Test Manager role at Avaloq alongside her previous QA ownership experience at Generali, AKQA and Logol.
 
 ### Case studies
 1. Generali — Building QA from scratch
