@@ -270,9 +270,16 @@ document.querySelectorAll('[data-slider]').forEach(slider => {
       console.error('QA Lab run error:', error);
       setButtonState(false);
       setProgress({ total: TOTAL_TESTS }, 'ready');
-      actionHint.textContent = 'Could not start the workflow. Please check the QA service configuration.';
-      consoleBrowser.textContent = 'Offline';
-      setConsole([{ text: '<span class="qa-prompt">×</span> Could not start the QA workflow.', live: true }, { text: `<span class="qa-muted">${error.message}</span>`, muted: true }]);
+      const cooldown = String(error.message).match(/Please wait (\\d+) seconds before starting another QA run\\./);
+      const retrySeconds = cooldown?.[1];
+      actionHint.textContent = retrySeconds
+        ? `Please wait ${retrySeconds} seconds before starting another QA run.`
+        : error.message || 'Could not start the QA workflow.';
+      consoleBrowser.textContent = retrySeconds ? `Retry in ${retrySeconds}s` : 'Offline';
+      setConsole([
+        { text: retrySeconds ? '<span class="qa-prompt">↻</span> QA run temporarily rate-limited.' : '<span class="qa-prompt">×</span> Could not start the QA workflow.', live: Boolean(retrySeconds) },
+        { text: `<span class="qa-muted">${error.message}</span>`, muted: true }
+      ]);
     }
   });
 })();

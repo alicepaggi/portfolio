@@ -47,12 +47,23 @@ test.describe('Current homepage sections', () => {
     const section = page.locator('#qa-lab');
     const button = section.locator('.qa-run-button');
 
+    let firstDispatch = true;
     await page.route('**/api/run-tests', async route => {
+      if (firstDispatch) {
+        firstDispatch = false;
+        await route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: 'Please wait 53 seconds before starting another QA run.' }) });
+        return;
+      }
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 12345 }) });
     });
     await page.route('**/api/test-status*', async route => {
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'queued', id: 12345, jobs: [] }) });
     });
+
+    await button.click();
+    await expect(button).toBeEnabled();
+    await expect(section.locator('.qa-lab-actions')).toContainText('Please wait 53 seconds before starting another QA run.');
+    await expect(section.locator('.qa-console-browser')).toHaveText('Retry in 53s');
 
     await button.click();
     await expect(button).toBeDisabled();
