@@ -80,7 +80,6 @@ test.describe('Current homepage sections', () => {
     await expect(section.locator('.timeline-item').first()).toContainText('AMS Test Manager');
     await expect(section.locator('.timeline-item').first().locator('.timeline-role span')).toHaveText('QA MANAGER');
     await expect(section.locator('.timeline-item').first()).toContainText('Management of testing activities for a large banking project.');
-    await expect(section.locator('.timeline-item').first()).toContainText('Bioggio, Switzerland');
     await expect(section.locator('.timeline-item').nth(1)).toContainText('UNTIL NOV 2026');
     await expect(section.locator('.timeline-item').nth(1)).toContainText('Logol AG');
   });

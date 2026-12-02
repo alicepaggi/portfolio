@@ -12,7 +12,7 @@ test.describe('Homepage smoke test', () => {
 
   test('hero shows the name and headline', async ({ page }) => {
     await expect(page.locator('.hero h1 span').first()).toHaveText('Alice Paggi');
-    await expect(page.locator('.hero .eyebrow')).toHaveText('AMS TEST MANAGER · QA SPECIALIST');
+    await expect(page.locator('.hero .eyebrow')).toHaveText('TEST MANAGER · QA SPECIALIST');
     await expect(page.locator('.hero-statement')).toBeVisible();
     await expect(page.locator('.hero-text')).toContainText('quality assurance');
   });
