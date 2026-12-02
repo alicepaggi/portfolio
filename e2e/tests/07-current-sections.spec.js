@@ -75,9 +75,11 @@ test.describe('Current homepage sections', () => {
   test('experience timeline includes Avaloq and closes Logol in November 2026', async ({ page }) => {
     const section = page.locator('#experience');
     await expect(section.locator('.timeline-item')).toHaveCount(7);
-    await expect(section.locator('.timeline-role span')).toHaveCount(6);
+    await expect(section.locator('.timeline-role span')).toHaveCount(7);
     await expect(section.locator('.timeline-item').first()).toContainText('Avaloq');
     await expect(section.locator('.timeline-item').first()).toContainText('AMS Test Manager');
+    await expect(section.locator('.timeline-item').first().locator('.timeline-role span')).toHaveText('QA MANAGER');
+    await expect(section.locator('.timeline-item').first()).toContainText('Management of testing activities for a large banking project.');
     await expect(section.locator('.timeline-item').first()).toContainText('Bioggio, Switzerland');
     await expect(section.locator('.timeline-item').nth(1)).toContainText('UNTIL NOV 2026');
     await expect(section.locator('.timeline-item').nth(1)).toContainText('Logol AG');
