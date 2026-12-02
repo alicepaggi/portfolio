@@ -270,7 +270,7 @@ document.querySelectorAll('[data-slider]').forEach(slider => {
       console.error('QA Lab run error:', error);
       setButtonState(false);
       setProgress({ total: TOTAL_TESTS }, 'ready');
-      const cooldown = String(error.message).match(/Please wait (\\d+) seconds before starting another QA run\\./);
+      const cooldown = String(error.message).match(/Please wait ([0-9]+) seconds before starting another QA run\./);
       const retrySeconds = cooldown?.[1];
       actionHint.textContent = retrySeconds
         ? `Please wait ${retrySeconds} seconds before starting another QA run.`
